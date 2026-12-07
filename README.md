@@ -54,7 +54,7 @@ Final confusion matrix (rows: actual Ham/Spam; columns: predicted Ham/Spam):
  [ 16, 89]]
 ```
 
-See `results.csv` for the complete table. The public notebook is a sanitized source copy; recorded metrics were extracted from the executed notebook supplied with the project.
+See `results.csv` for the complete table. The notebook includes saved outputs from the supplied executed notebook (training history, evaluation tables, confusion matrices and prediction demo). The local user path in a warning was removed, the saved plot was re-encoded, and display tables were formatted from their original recorded values for public viewing. No training was rerun.
 
 ## Run
 
