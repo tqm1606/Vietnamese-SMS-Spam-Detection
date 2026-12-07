@@ -13,7 +13,7 @@ The supplied `vi_dataset.csv` contains 5,819 original rows with columns `labels`
 | Test | 568 | 105 | 673 |
 | Total | 3,784 | 700 | 4,484 |
 
-Vietnamese word segmentation uses Underthesea before the checkpoint tokenizer (maximum length 128, padding and truncation). The original dataset download URL is not documented in the supplied archive; the CSV is not redistributed. The [checkpoint model card](https://huggingface.co/khanhthuan1995/autotrain-sms-spam-vietnamese-51799122495) is provided for model provenance, not as a verified link to this dataset.
+Vietnamese word segmentation uses Underthesea before the checkpoint tokenizer (maximum length 128, padding and truncation). Dataset source (provided by the project author): [Vietnamese SMS Spam Detection Dataset on Kaggle](https://www.kaggle.com/datasets/trnminhmn/vietnamese-sms-spam-detection-dataset). The CSV is not redistributed in this repository. The [checkpoint model card](https://huggingface.co/khanhthuan1995/autotrain-sms-spam-vietnamese-51799122495) documents the separate pretrained model.
 
 ## Training workflow
 
@@ -63,7 +63,7 @@ python -m pip install -r requirements.txt
 python -m notebook "Vietnamese SMS Spam Detect.ipynb"
 ```
 
-Place `vi_dataset.csv` beside the notebook before running. The dataset is not published because its supplied archive did not document redistribution provenance. The notebook performs cleaning and a stratified 70/15/15 split.
+Download the dataset from [Kaggle](https://www.kaggle.com/datasets/trnminhmn/vietnamese-sms-spam-detection-dataset) and place `vi_dataset.csv` beside the notebook before running. The CSV is not included in this repository. The notebook performs cleaning and a stratified 70/15/15 split.
 
 ## Tóm tắt
 
