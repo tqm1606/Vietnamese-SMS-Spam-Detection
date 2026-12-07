@@ -2,6 +2,41 @@
 
 Vietnamese SMS spam classification with PyTorch and the Hugging Face checkpoint `khanhthuan1995/autotrain-sms-spam-vietnamese-51799122495`.
 
+## Dataset and preprocessing
+
+The supplied `vi_dataset.csv` contains 5,819 original rows with columns `labels` and `texts_vi`. After Unicode NFC normalization, whitespace cleanup, removing empty messages, conflicting labels (64 distinct texts), and case-insensitive duplicates, 4,484 messages remain.
+
+| Split | Ham | Spam | Total |
+|---|---:|---:|---:|
+| Train | 2,648 | 490 | 3,138 |
+| Validation | 568 | 105 | 673 |
+| Test | 568 | 105 | 673 |
+| Total | 3,784 | 700 | 4,484 |
+
+Vietnamese word segmentation uses Underthesea before the checkpoint tokenizer (maximum length 128, padding and truncation). The original dataset download URL is not documented in the supplied archive; the CSV is not redistributed. The [checkpoint model card](https://huggingface.co/khanhthuan1995/autotrain-sms-spam-vietnamese-51799122495) is provided for model provenance, not as a verified link to this dataset.
+
+## Training workflow
+
+- Baseline: load the existing SMS classification checkpoint and evaluate without training.
+- Fine-tuning 1: freeze the encoder, train the classification head with ordinary cross-entropy and AdamW for two epochs.
+- Fine-tuning 2: resume from the best FT1 head, unfreeze the encoder, and train the entire model using class-weighted cross-entropy, AdamW, linear warmup and decay, gradient accumulation, FP16 mixed precision, gradient checkpointing, gradient clipping and early stopping.
+- Both fine-tuning stages selected epoch 1 by validation Spam F1 (88.12% and 89.90%, respectively).
+
+| Hyperparameter | FT1 | FT2 |
+|---|---:|---:|
+| Epochs (maximum) | 2 | 3 |
+| Learning rate | 1e-4 | 2e-5 |
+| Batch size | 4 | 4 |
+| Gradient accumulation | 1 | 4 |
+| Weight decay (AdamW) | 0.01 (default) | 0.01 |
+| Warmup | None | 10% |
+| Gradient clipping | None | 1.0 |
+| Early stopping patience | None | 2 |
+
+## Limitations
+
+The checkpoint was already trained for SMS classification; overlap between its original training data and this test split has not been ruled out. The supplied source label mapping assumes `1` means Spam and needs confirmation from the original dataset provider. Because the dataset is imbalanced, Spam F1 is more informative than accuracy alone.
+
 ## Results
 
 All models were evaluated on the same stratified hold-out test split of 673 messages (568 Ham, 105 Spam), using seed 42. The best epoch was selected by validation Spam F1 before the test evaluation.
